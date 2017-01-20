@@ -109,9 +109,7 @@ It is not advisable to have multiple indicators running at the same time!
 
 Sometimes the software is not capable of reversing a change. It may happen when configuring new computers or when using the block testing feature.
 
-If you are having problems to revert a change (this happened me once), you can do it by using the proprietary software (I'm sorry about this but I haven't found any other solution).
-
-Here is a list of the possible ways to install it:
+If you are having problems to revert a change (this happened me once), you can do it by using the proprietary software. Here is a list of the possible ways to install it:
 
 * Use dual boot (never tested, but it will work).
 * Install it through wine (never tested).
