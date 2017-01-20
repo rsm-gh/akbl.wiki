@@ -19,7 +19,7 @@
 
 ## Computers Configuration
 
-* Alienware 13 thanks to Francesco Rosa
+* Alienware 13 by Francesco Rosa
 * M11XR1 by aehs29
 * M11XR2 by iferlive
 * M14XR1 by LightHash
