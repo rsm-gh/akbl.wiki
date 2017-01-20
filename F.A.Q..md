@@ -95,11 +95,11 @@ That button manages the speed of the theme in the following cases:
 
 Normally the program does not allow to set the speed value equal to 0, so if your theme contain any of the previous cases, you should being able of noticing the speed effects. In case you don't see it, I'd suggest incrementing the speed before opening a bug report.
 
-# The power-button lights don't work or they have problems
+## The power-button lights don't work or they have problems
 
 This is normal. It is probably the only uncompleted part of the software and I haven't been able to fix it. If you have programming skills it is probably the best contribution that someone could make to the project!
 
-# When upgrading the system try indicator indicates that the daemon is off
+## When upgrading the system try indicator indicates that the daemon is off
 
 That is normal because when making the installation the daemon is restarted. If you want to reset the indicator without rebooting or closing your current session, just exit the current indicator and launch a new instance from the terminal by using `alienware-kbl --start-indicator`. 
 
