@@ -1,3 +1,5 @@
+The python bindings allow to easily change the lights of the keyboard by using other programs signals (Email, Weather, etc..). For concrete examples of the bindings take a look to the [examples](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples).
+
 ```python
 class AlienwareKBL():
 		
