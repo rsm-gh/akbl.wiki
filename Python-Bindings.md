@@ -1,4 +1,4 @@
-```
+```python
 class AlienwareKBL():
 		
 	def reload_address(self):
