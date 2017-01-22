@@ -1,14 +1,17 @@
-# About
+Content:
+* Is the software under development? How can I help?
+* **My computer is not supported! What can I do?**
+* The block testing window works, but with the default settings. Do not change them!          
+* When I click the application icon nothing happens
+* After making changes to a theme the changes are not applied
+* The colors I choose on the graphical interface are not the same colors of the keyboard
+* The indicator, python bindings, commands and boot options don't work?
+* What's the function of the tempo button / clock icon / right-top corner button?
+* **The power-button lights don't work or they have problems**
+* When upgrading the system try indicator indicates that the daemon is off
+* I'm having problems to revert a change
 
-## Why alienware-kbl is a separated project of pyAlienFx?
-
-When I started modifying pyAlienFX I almost didn't know about programming and most of my changes were dirty hacks. If I didn't distributed my code with a new name, people could blame pyAlienFX for having bugs or dirty hacks. I wanted to avoid this!
-
-I had great plans for the software and I wanted to feel free of doing anything I want. By having my own software I'm free of customizing it as I like it. (I changed the GUI, built a website, etc..)
-
-pyAlienFX gave support to privative systems (and even used privative artwork), I don't.
-
-## Is alienware-kbl in development? How can I help?
+## Is the software under development? How can I help?
 
 I still maintaining the software but in reality it only changes when people submit bugs or request features. Except for one or two features that I would like to have, I consider that it is almost finished and I spend my programming time maintaining other software.
 
@@ -17,9 +20,7 @@ Does it only works on GNU/Linux?
 
 Yep, I only support LibreSoftware and that includes developing only for free operating systems.
 
-# Usage & Problems
-
-## My computer is not supported!
+## My computer is not supported! What can I do?
 
 The standard procedure to add a new computer to the configuration is the following:
 
@@ -32,20 +33,20 @@ The standard procedure to add a new computer to the configuration is the followi
 
 What will happen next?
 
-1. I'll take your Computer ID and Vendor ID and I'll add it to the /usr/share/alienware-kbl/Computers.py file, in to the computerList dictionary (I'll choose some random/closest configuration for your computer).
+1. I'll take your Computer ID and Vendor ID and I'll add it to the `/usr/share/alienware-kbl/Computers.py` file, in to the computerList dictionary (I'll choose some random/closest configuration for your computer).
 2. I'll commit the changes to the testing branch, and I'll request you to download it, install it, and test it.
 3. I'll wait to have your feed back (everything works, there are some problems, etc..). Please be specific! and give me as much details as possible!
 
-If after all that your computer is recognized and you have minor problems (Ex: left and right keyboard), I'll commit the fixes, but if some zones are not recognized, I'll ask you to launch alienware-kbl as root, and use the Help > Block Testing window to find the appropriate hex values. You can refer to the question How to use the Block testing window for more info. Finally I'll add the hex values, and commit the changes to the development code. The computer will be then supported ;}
+If after all that your computer is recognized and you have minor problems (Ex: left and right keyboard), I'll commit the fixes, but if some zones are not recognized, I'll ask you to launch `alienware-kbl` as root, and use the `Help > Block Testing` window to find the appropriate hex values. You can refer to the question How to use the Block testing window for more info. Finally I'll add the hex values, and commit the changes to the development code. The computer will be then supported ;}
 
 *If you have any problem performing the steps, post it under the bug that you opened.
 How to use the block testing window
 
 ## The block testing window works, but with the default settings. Do not change them!
 
-1. Launch alienware-kbl as root.
+1. Launch `alienware-kbl` as root.
 2. Open the window Help > Block Testing
-3. Normally the ID Vendor and ID Product will be already filled. If not, alienware-kbl may not support your computer.
+3. Normally the ID Vendor and ID Product will be already filled. If not the software may not support your computer.
 4. Click, the Connect button, and the block testing block should be ready to be used.
 
 The block testing will help you to find the hex id's of your keyboard by iterating one by one the different possible hex values. Normally, the only thing you need to do, is to change the Block Number combobox, and click the Test button.
