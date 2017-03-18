@@ -1,15 +1,15 @@
 Content:
-* Is the software under development? How can I help?
-* **My computer is not supported! What can I do?**
-* The block testing window works, but with the default settings. Do not change them!          
-* When I click the application icon nothing happens
-* After making changes to a theme the changes are not applied
-* The colors I choose on the graphical interface are not the same colors of the keyboard
-* The indicator, python bindings, commands and boot options don't work?
-* What's the function of the tempo button / clock icon / right-top corner button?
-* **The power-button lights don't work or they have problems**
-* When upgrading the system try indicator indicates that the daemon is off
-* I'm having problems to revert a change
+* [Is the software under development? How can I help?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#is-the-software-under-development-how-can-i-help)
+* [**My computer is not supported! What can I do?**](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#my-computer-is-not-supported-what-can-i-do)
+* [The block testing window works, but with the default settings. Do not change them!](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-block-testing-window-works-but-with-the-default-settings-do-not-change-them)          
+* [When I click the application icon nothing happens](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#when-i-click-the-application-icon-nothing-happens)
+* [After making changes to a theme the changes are not applied](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#after-making-changes-to-a-theme-the-changes-are-not-applied)
+* [The colors I choose on the graphical interface are not the same colors of the keyboard](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-colors-i-choose-on-the-graphical-interface-are-not-the-same-colors-of-the-keyboard)
+* [The indicator, python bindings, commands and boot options don't work?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-indicator-python-bindings-commands-and-boot-options-dont-work)
+* [What's the function of the tempo button / clock icon / right-top corner button?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#whats-the-function-of-the-tempo-button--clock-icon--right-top-corner-button)
+* [**The power-button lights don't work or they have problems**](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-power-button-lights-dont-work-or-they-have-problems)
+* [When upgrading the system try indicator indicates that the daemon is off](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#when-upgrading-the-system-try-indicator-indicates-that-the-daemon-is-off)
+* [I'm having problems to revert a change](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#im-having-problems-to-revert-a-change)
 
 ## Is the software under development? How can I help?
 
