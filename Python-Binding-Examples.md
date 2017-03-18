@@ -1,7 +1,7 @@
 **Index:**
-* Testing all the bindings
-* Changing the lights by following the CPU Temperature
-* Changing the lights by following the weather
+* [Testing all the methods](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples#testing-all-the-bindings)
+* [Changing the lights by following the CPU Temperature](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples#changing-the-lights-by-following-the-cpu-temperature)
+* [Changing the lights by following the weather](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples#changing-the-lights-by-following-the-weather)
 
 ***
 
