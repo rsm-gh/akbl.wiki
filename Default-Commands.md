@@ -19,5 +19,5 @@ Usage:
     -v, --version                     Display the current version.
     
     
- *If no option is introduced the Graphical Interface is launched.
+ *If no option is introduced the graphical interface is launched.
 ```
