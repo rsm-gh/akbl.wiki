@@ -20,5 +20,4 @@ Usage:
     
     
  *If no option is introduced the Graphical Interface is launched.
- *Systemd is required to use most of the commands.
 ```
