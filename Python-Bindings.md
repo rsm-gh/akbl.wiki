@@ -1,4 +1,4 @@
-The python bindings allow to easily change the lights of the keyboard by using other programs signals (Email, Weather, etc..). For concrete examples of the bindings take a look to the [examples](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples).
+The python bindings allow to easily change the computer lights by using other programs signals (Email, Weather, etc..). For concrete examples of the bindings take a look to the [examples](https://github.com/rsm-gh/alienware-kbl/wiki/Python-Binding-Examples).
 
 ```python
 class AlienwareKBL():
@@ -42,7 +42,7 @@ class AlienwareKBL():
 	    """
 	        Turn the lights on or off.
 	        
-	        + 'state' can be a boolean or a string
+	        + 'state' can be a Boolean or a string
 	    """
 	    
 	def set_colors(self, mode, speed, colors1, colors2=None):
@@ -52,7 +52,7 @@ class AlienwareKBL():
 	        + The available modes are: 'fixed', 'morph', 'blink'
 	            'fixed' and 'blink' only takes colors1
 	            
-	        + Speed must be an integer. 1 =&lt; speed =&lt; 256
+	        + Speed must be an integer: 1 =< speed =< 256
 	        
 	        + colors1 and colors2 can be a single hex color or a list.
 	          If both arguments are used, both arguments must have
