@@ -13,210 +13,255 @@
 #
 
 import time
-from AlienwareKBL import AlienwareKBL 
- 
-AKBLConnection=AlienwareKBL()
- 
-lights_test=True
-profiles_test=True
-colors_test=True
-speed_test=True
-colors_multiple_test=True
+from AlienwareKBL import AlienwareKBL
+
+AKBLConnection = AlienwareKBL()
+
+lights_test = True
+profiles_test = True
+colors_test = True
+speed_test = True
+colors_multiple_test = True
 
 
 if not AKBLConnection.ping():
-	print("The conection with the daemon is off")
-	
+    print("The conection with the daemon is off")
+
 else:
-  
- """
-     Each command is called as:
-     
-         print( &lt;command_name&gt;, &lt;command&gt; )
-         
-     To check if the commands succeed. You don't 
-     really need to do this in your code!
- """
 
- if lights_test:
-     print('lights off', AKBLConnection.set_lights(False))
-     time.sleep(2)
-     print('lights on', AKBLConnection.set_lights(True))
-     time.sleep(2)
-     print('switch lights', AKBLConnection.switch_lights())
+    """
+        Each command is called as: print(<command_name>, <command>)
 
+        To check if the commands succeed. You don't
+        really need to do this in your code!
+    """
 
- if profiles_test:
-     for profile_name in AKBLConnection.get_profile_names():
-         print('set profile:', profile_name, AKBLConnection.set_profile(profile_name))
-         time.sleep(5)
+    if lights_test:
+        print('lights off', AKBLConnection.set_lights(False))
+        time.sleep(2)
+        print('lights on', AKBLConnection.set_lights(True))
+        time.sleep(2)
+        print('switch lights', AKBLConnection.switch_lights())
 
+    if profiles_test:
+        for profile_name in AKBLConnection.get_profile_names():
+            print(
+                'set profile:',
+                profile_name,
+                AKBLConnection.set_profile(profile_name))
+            time.sleep(5)
 
- color1='#F7F200'
- color2='#0018FF'
+    color1 = '#F7F200'
+    color2 = '#0018FF'
 
- if colors_test:
-     print('set_colors blink', AKBLConnection.set_colors('blink', 100, color2))
-     time.sleep(5)
-     print('set_colors fixed', AKBLConnection.set_colors('fixed', 100, color1))
-     time.sleep(5)
-     print('set_colors morph', AKBLConnection.set_colors('morph', 100, color1, color2))
+    if colors_test:
+        print(
+            'set_colors blink',
+            AKBLConnection.set_colors(
+                'blink',
+                100,
+                color2))
+        time.sleep(5)
+        print(
+            'set_colors fixed',
+            AKBLConnection.set_colors(
+                'fixed',
+                100,
+                color1))
+        time.sleep(5)
+        print(
+            'set_colors morph',
+            AKBLConnection.set_colors(
+                'morph',
+                100,
+                color1,
+                color2))
 
-      
- if speed_test:
-     print('set_colors blink', AKBLConnection.set_colors('blink', 1, color2))
-     time.sleep(5)
-     print('set_colors blink', AKBLConnection.set_colors('blink', 100, color2))
-     time.sleep(5)
-     print('set_colors blink', AKBLConnection.set_colors('blink', 256, color2))
-     time.sleep(5)
+    if speed_test:
+        print(
+            'set_colors blink',
+            AKBLConnection.set_colors(
+                'blink',
+                1,
+                color2))
+        time.sleep(5)
+        print(
+            'set_colors blink',
+            AKBLConnection.set_colors(
+                'blink',
+                100,
+                color2))
+        time.sleep(5)
+        print(
+            'set_colors blink',
+            AKBLConnection.set_colors(
+                'blink',
+                256,
+                color2))
+        time.sleep(5)
 
-  
- if colors_multiple_test:
-     colors1='#0600FF' 
-     colors2='#FF00E5'
-      
-     print('set_colors multiple blink', AKBLConnection.set_colors('blink', 100, colors2))
-     time.sleep(5)
-     print('set_colors multiple morph', AKBLConnection.set_colors('morph', 100, colors1, colors2))
-     time.sleep(5)
-     print('set_colors mutlple fixed', AKBLConnection.set_colors('fixed', 100, colors1))
+    if colors_multiple_test:
+        colors1 = '#0600FF'
+        colors2 = '#FF00E5'
+
+        print(
+            'set_colors multiple blink',
+            AKBLConnection.set_colors(
+                'blink',
+                100,
+                colors2))
+        time.sleep(5)
+        print(
+            'set_colors multiple morph',
+            AKBLConnection.set_colors(
+                'morph',
+                100,
+                colors1,
+                colors2))
+        time.sleep(5)
+        print(
+            'set_colors mutlple fixed',
+            AKBLConnection.set_colors(
+                'fixed',
+                100,
+                colors1))
+
 ```
 
 ## Changing the lights by following the CPU Temperature
+
+To make work the following script the dependence `lm_sensors` must be installed. You can check it by using running the command `sensors`.
 
 ```python
 #!/usr/bin/python3
 #
 
 import os
-import time 
-from AlienwareKBL import AlienwareKBL   
+import time
+from AlienwareKBL import AlienwareKBL
+
 
 def get_max_temp():
     """
-        Get the maximum temperature of the CPU by 
-        using the bash commands "sensors"
+        Return a float of the maximum CPU temperature (°C) 
+        by using the bash command "sensors". 
     """
-    output=os.popen('''sensors''')
-    lines= output.readlines()
-    
-    max_temperature=0
-    
+    output = os.popen('''sensors''')
+    lines = output.readlines()
+
+    max_temperature = 0
+
     for line in lines:
         if '°C' in line:
             temp = line.split('+')[1]
             temp = temp.split('°')[0]
             temp = float(temp)
-            
-            if temp &gt; max_temperature:
-                max_temperature=temp
-            
-    return max_temperature      
+
+            if temp > max_temperature:
+                max_temperature = temp
+
+    return max_temperature
+
+def set_temperature(value):
+    """
+        Illuminate the computer lights in function of
+        the given value.
+    """
+
+    print("The temperature is {}°C".format(value))
+
+    if value <= 0:
+        akbl.set_colors('fixed', 100, '#000000')  # black
+    elif value <= 20:
+        akbl.set_colors('fixed', 100, '#02EDFF')  # cyan
+    elif value <= 55:
+        akbl.set_colors('fixed', 100, '#0000FF')  # blue
+    elif value <= 70:
+        akbl.set_colors('fixed', 100, '#FFE900')  # yellow
+    elif value <= 85:
+        akbl.set_colors('fixed', 100, '#FF7800')  # orange
+    elif value <= 95:
+        akbl.set_colors('fixed', 100, '#FF0014')  # red
+    else:
+        akbl.set_colors('blink', 100, '#FF0014')  # red
 
 
 if __name__ == '__main__':
 
-    akbl=AlienwareKBL()
+    akbl = AlienwareKBL()
 
     if not akbl.ping():
         print("The alienware-kbl daemon is off.")
-    else:
-        while True:
-            
-            max_temperature=get_max_temp()
-            print("The maximum temperature is", max_temperature)
-            
-            if max_temperature &lt;= 0:
-                akbl.set_colors('fixed', 100, '#000000') # black
-            elif max_temperature &lt;= 20:
-                akbl.set_colors('fixed', 100, '#02EDFF') # cyan
-            elif max_temperature &lt;= 55:
-                akbl.set_colors('fixed', 100, '#0000FF') # blue
-            elif max_temperature &lt;= 70:
-                akbl.set_colors('fixed', 100, '#FFE900') # yellow
-            elif max_temperature &lt;= 85:
-                akbl.set_colors('fixed', 100, '#FF7800') # orange
-            elif max_temperature &lt;= 95:
-                akbl.set_colors('fixed', 100, '#FF0014') # red
-            else:
-                akbl.set_colors('blink', 100, '#FF0014') # red
+        exit()
 
-            time.sleep(5) # seconds
-		</code></pre>
-		<p>Note that if you want to test the code, you can just create a fake temperature:</p>
-		<pre class="CHpython"><code>
-    else:
-        max_temperature=0
-        while True:
-            #max_temperature=get_max_temp()
-                    .
-                    .
-                    .
-            max_temperature+=10
-            time.sleep(5)
+    while True:
+        temp_val = get_max_temp()
+        set_temperature(temp_val)
+        time.sleep(5)  # seconds
+```
+Note that if you want to test the code, you can just create a fake temperature:
+
+```python
+if __name__ == '__main__':
+
+    akbl = AlienwareKBL()
+
+    if not akbl.ping():
+        print("The alienware-kbl daemon is off.")
+        exit()
+
+    temp_val = 0
+    while True:
+        set_temperature(temp_val)
+        temp_val+=10
+        time.sleep(5)  # seconds
+
 ```
 ## Changing the lights by following the weather
 
+To make work the following script, the dependence `inxi` must be installed. You can check it by using running the command `inxi -w`.
+
 ```python
-#!/usr/bin/python3
-#
-
-import os
-import time 
-from AlienwareKBL import AlienwareKBL   
-
 def get_max_temp():
     """
-        Get weather temperature and make a linear
-        scale: 40°C &lt;==&gt; 100
-        
-        (The linear scale is only to adapt this function
-         to the previous script)
+        Return a float of local weather temperature (°C)
+        by using the bash command `inxi -w`.
     """
-    
-    # get the temperature
-    output=os.popen('''inxi -w''')
-    line=output.read()      
+
+    output = os.popen('''inxi -w''')
+    line = output.read()
     try:
-        temp_str=line.split(' C')[0].split('(')[1]
-        max_temperature=float(temp_str)
+        temp_str = line.split(' C')[0].split('(')[1]
+        max_temperature = float(temp_str)
     except Exception as e:
         print(e)
-        max_temperature=0
-        
-    # adapt it
-    max_temperature=(max_temperature*10)/4
+        max_temperature = 0
 
-    return max_temperature    
+    return max_temperature
+```
+Also you may want to adapt the scale of `set_temperature` to something like the following:
 
+```python
+def set_temperature(value):
+    """
+        Illuminate the computer lights in function of
+        the given value.
+    """
 
-if __name__ == '__main__':
+    print("The temperature is {}°C".format(value))
 
-    akbl=AlienwareKBL()
-
-    if not akbl.ping():
-        print("The alienware-kbl daemon is off.")
+    if value <= 0:
+        akbl.set_colors('fixed', 100, '#000000')  # black
+    elif value <= 5:
+        akbl.set_colors('fixed', 100, '#02EDFF')  # cyan
+    elif value <= 10:
+        akbl.set_colors('fixed', 100, '#0000FF')  # blue
+    elif value <= 18:
+        akbl.set_colors('fixed', 100, '#FFE900')  # yellow
+    elif value <= 25:
+        akbl.set_colors('fixed', 100, '#FF7800')  # orange
+    elif value <= 30:
+        akbl.set_colors('fixed', 100, '#FF0014')  # red
     else:
-        while True:
-            
-            max_temperature=get_max_temp()
-            print("The maximum temperature is", max_temperature)
-            
-            if max_temperature &lt;= 0:
-                akbl.set_colors('fixed', 100, '#000000') # black
-            elif max_temperature &lt;= 20:
-                akbl.set_colors('fixed', 100, '#02EDFF') # cyan
-            elif max_temperature &lt;= 55:
-                akbl.set_colors('fixed', 100, '#0000FF') # blue
-            elif max_temperature &lt;= 70:
-                akbl.set_colors('fixed', 100, '#FFE900') # yellow
-            elif max_temperature &lt;= 85:
-                akbl.set_colors('fixed', 100, '#FF7800') # orange
-            elif max_temperature &lt;= 95:
-                akbl.set_colors('fixed', 100, '#FF0014') # red
-            else:
-                akbl.set_colors('blink', 100, '#FF0014') # red
-
-            time.sleep(5) # seconds		
+        akbl.set_colors('blink', 100, '#FF0014')  # red
 ```
