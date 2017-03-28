@@ -31,7 +31,7 @@ The standard procedure to add a new computer to the configuration is the followi
 1. Download & install alienware-kbl.
 2. Launch the program, and open the window `Help > Computer Data`
 3. Create a new bug report:
-   1. Add the title `Add support to <model> Computer`
+   1. Add the title `Add support to the <model> computer`
    2. Add the information of your operating system (Name and Version)
    3. Paste the text obtained from the window `Help > Computer Data`
 
