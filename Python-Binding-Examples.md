@@ -231,6 +231,11 @@ if __name__ == '__main__':
 ## Changing the lights by following the weather
 
 To make work the following script, the dependence `inxi` must be installed. You can check it by using running the command `inxi -w`.
+```bash
+[user@hostname ~]$ inxi -w
+Weather:   Conditions: 79 F (26 C) - Clear Time: August 22, 10:57 PM CEST
+```
+
 
 ```python
 def get_max_temp():
