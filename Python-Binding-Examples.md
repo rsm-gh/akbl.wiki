@@ -236,8 +236,15 @@ To make work the following script, the dependence `inxi` must be installed. You 
 Weather:   Conditions: 79 F (26 C) - Clear Time: August 22, 10:57 PM CEST
 ```
 
-
 ```python
+#!/usr/bin/python3
+#
+
+import os
+import time
+from AlienwareKBL import AlienwareKBL
+
+
 def get_max_temp():
     """
         Return a float of local weather temperature (°C)
@@ -254,10 +261,8 @@ def get_max_temp():
         max_temperature = 0
 
     return max_temperature
-```
-Also you may want to adapt the scale of `set_temperature` to something like the following:
 
-```python
+
 def set_temperature(value):
     """
         Illuminate the computer lights in function of
@@ -280,4 +285,19 @@ def set_temperature(value):
         akbl.set_colors('fixed', 100, '#FF0014')  # red
     else:
         akbl.set_colors('blink', 100, '#FF0014')  # red
+
+
+if __name__ == '__main__':
+
+    akbl = AlienwareKBL()
+
+    if not akbl.ping():
+        print("The alienware-kbl daemon is off.")
+        exit()
+
+    while True:
+        temp_val = get_max_temp()
+        set_temperature(temp_val)
+        time.sleep(5)  # seconds
+
 ```
