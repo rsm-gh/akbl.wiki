@@ -133,7 +133,7 @@ else:
 To make work the following script the dependence `lm_sensors` must be installed. You can check it by running the command `sensors`:
 
 ```bash
-[rsm@matrice ~]$ sensors
+[user@hostname ~]$ sensors
 coretemp-isa-0000
 Adapter: ISA adapter
 Package id 0:  +66.0 C  (high = +86.0 C, crit = +100.0 C)
