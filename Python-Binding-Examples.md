@@ -130,7 +130,18 @@ else:
 
 ## Changing the lights by following the CPU Temperature
 
-To make work the following script the dependence `lm_sensors` must be installed. You can check it by using running the command `sensors`.
+To make work the following script the dependence `lm_sensors` must be installed. You can check it by running the command `sensors`:
+
+```bash
+[rsm@matrice ~]$ sensors
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +66.0 C  (high = +86.0 C, crit = +100.0 C)
+Core 0:        +58.0 C  (high = +86.0 C, crit = +100.0 C)
+Core 1:        +56.0 C  (high = +86.0 C, crit = +100.0 C)
+Core 2:        +59.0 C  (high = +86.0 C, crit = +100.0 C)
+Core 3:        +53.0 C  (high = +86.0 C, crit = +100.0 C)
+```
 
 ```python
 #!/usr/bin/python3
