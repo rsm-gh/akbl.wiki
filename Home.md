@@ -34,4 +34,4 @@ If you made implementations to the Daemon you will be then able to see them if y
 
 ## General architecture
 
-![General Diagram](https://github.com/rsm-gh/alienware-kbl/blob/new-version/usr/share/doc/AlienwareKBL/Programming/general%20diagram.png)
+![General Diagram](https://github.com/rsm-gh/alienware-kbl/blob/stable/usr/share/doc/AlienwareKBL/Programming/general%20diagram.png)
