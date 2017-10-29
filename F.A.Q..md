@@ -5,12 +5,9 @@ Content:
 * [How to use the block testing window?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q./https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#how-to-use-the-block-testing-window-)          
 * [When I click the application icon nothing happens](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#when-i-click-the-application-icon-nothing-happens)
 * [After making changes to a theme the changes are not applied](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#after-making-changes-to-a-theme-the-changes-are-not-applied)
-* [The colors I choose on the graphical interface are not the same colors of the keyboard](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-colors-i-choose-on-the-graphical-interface-are-not-the-same-colors-of-the-keyboard)
 * [The indicator, python bindings, commands and boot options don't work?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-indicator-python-bindings-commands-and-boot-options-dont-work)
 * [What's the function of the tempo button / clock icon / right-top corner button?](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#whats-the-function-of-the-tempo-button--clock-icon--right-top-corner-button)
-* [**The power-button lights don't work or they have problems**](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#the-power-button-lights-dont-work-or-they-have-problems)
 * [When upgrading, the system try indicator indicates that the daemon is off](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q./https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.when-upgrading-the-system-try-indicator-indicates-that-the-daemon-is-off)
-* [I'm having problems to revert a change](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q.#im-having-problems-to-revert-a-change)
 
 ## Is the software under development? How can I help?
 
@@ -52,7 +49,7 @@ Notes:
 
 ## How to use the block testing window ?
 
-**The block testing window works, but with the default settings. Do not change them!**
+**The block testing window does not exist anymore. Since October 29 2017 it went removed from the sable branch**
 
 1. Launch `alienware-kbl` as root.
 2. Open the window `Help > Block Testing`
@@ -87,10 +84,6 @@ It seems that some distributions have problems to launch the program with `gksu`
 
 The software offers the possibility of using the graphical interface without root permission. When doing this, the themes need to be saved before applying them, if not the changes will not be visible.
 
-## The colors I choose on the graphical interface are not the same colors of the keyboard
-
-This is a normal thing since the TUI allows choosing any color but the keyboard LEDs are limited. The LED's should display the closer color they can produce (I guess).
-
 ## The indicator, python bindings, commands and boot options don't work?
 
 The problem is that those three features use the daemon, so it means that the daemon is off. This is normal on distributions that do not use [systemd](https://en.wikipedia.org/wiki/Systemd).
@@ -105,25 +98,10 @@ That button manages the speed of the theme in the following cases:
 * When some zone has the morph (gradient) mode
 * When some zone has the blink mode
 
-Normally the program does not allow to set the speed value equal to 0, so if your theme contain any of the previous cases, you should being able of noticing the speed effects. In case you don't see it, I'd suggest incrementing the speed before opening a bug report.
-
-## The power-button lights don't work or they have problems
-
-This is normal. It is probably the only uncompleted part of the software and I haven't been able to fix it. If you have programming skills it is probably the best contribution that someone could make to the project!
+Normally the program does not allow to set the speed value equal to 0, so if your theme contain any of the previous cases, you should being able of noticing the speed effects. In case you don't see it, I'd suggest to increment the speed before opening a bug report.
 
 ## When upgrading, the system try indicator indicates that the daemon is off
 
 That is normal because when making the installation the daemon is restarted. If you want to reset the indicator without rebooting or closing your current session, just exit the current indicator and launch a new instance from the terminal by using `alienware-kbl --start-indicator`. 
 
 It is not advisable to have multiple indicators running at the same time!
-
-## I'm having problems to revert a change
-
-Sometimes the software is not capable of reversing a change. It may happen when configuring new computers or when using the [block testing](https://github.com/rsm-gh/alienware-kbl/wiki/F.A.Q./_edit#how-to-use-the-block-testing-window-) feature.
-
-If you are having problems to revert a change (this happened me once), you can do it by using the proprietary software. Here is a list of the possible ways to install it:
-
-* Use dual boot (never tested, but it will work).
-* Install it through wine (never tested).
-* Install it through a virtual box (never tested)
-* Create a proprietary USB
